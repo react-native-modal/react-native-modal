@@ -419,8 +419,9 @@ export class ReactNativeModal extends React.Component<ModalProps, State> {
 
         if (this.props.scrollTo) {
           if (this.props.scrollOffset > this.props.scrollOffsetMax) {
+            const axis = this.props.scrollHorizontal ? 'x' : 'y';
             this.props.scrollTo({
-              y: this.props.scrollOffsetMax,
+              [axis]: this.props.scrollOffsetMax,
               animated: true,
             });
           }
